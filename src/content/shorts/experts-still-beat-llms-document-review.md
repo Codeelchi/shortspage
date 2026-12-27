@@ -9,6 +9,7 @@ category: "AI News"
 publishedAt: 2026-08-13
 featured: true
 tags: ["LLMs", "Document Review", "AI Evaluation"]
+thumbnail: "thumbs/UALULdXsh_0.jpg"
 ---
 
 AI can accelerate document-heavy work, but complex review is not only about finding information. It also depends on context, ambiguity, trade-offs and accountable judgment.

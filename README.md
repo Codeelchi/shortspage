@@ -71,3 +71,9 @@ Sources are optional. When present, they are shown on the Short detail page. Pre
 ### Demo content
 
 Entries with `demo: true` are clearly labeled as demo signals, are excluded from the generated sitemap, and their detail pages are marked `noindex`. Replace the included demo entries with published channel metadata when ready.
+
+### Editorial layout and release notes
+
+The homepage highlights the newest entry in the local library, not a live feed. Add only already-published channel videos, with a verified public YouTube ID, publication date, and primary sources where available. Cache the channel's own thumbnail under `public/thumbs/` so browsing the library does not request image assets from YouTube. The existing click-to-load player remains opt-in.
+
+Preview and verify at 320, 390, 768 and 1280 pixels; check keyboard navigation, filtering, local links, and reduced motion before merging. Existing privacy and imprint placeholders require operator-provided legal information and review; no legal texts were revised by the editorial refresh.

@@ -9,6 +9,7 @@ category: "AI Tools"
 publishedAt: 2026-08-13
 featured: false
 tags: ["Cloudflare", "AI Agents", "Engineering", "Automation"]
+thumbnail: "thumbs/vGEt_A-fsbs.jpg"
 ---
 
 The next step for agent systems is not only more capable models. It is the operational layer around them: standards, interfaces and repeatable ways to work.

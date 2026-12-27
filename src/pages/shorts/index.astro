@@ -23,13 +23,13 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
         <p class="eyebrow"><i></i> SCAN · FILTER · WATCH</p>
         <h2 id="all-signals-title">Find the <span>right signal.</span></h2>
       </div>
-      <p>Everything is statically generated. Filters run locally in the browser and do not require an API or framework.</p>
+      <p>Browse by subject, search a topic or select a tag. Each entry links to the video and its context.</p>
     </div>
 
     <div class="filter-panel" id="filters" data-short-filters>
       <div class="filter-group" aria-label="Filter by category">
-        <a href="?" class="filter-chip is-active" data-category-filter="all" aria-pressed="true">All</a>
-        {Object.keys(CATEGORY_META).map((category) => <a href={`?category=${encodeURIComponent(category)}`} class="filter-chip" data-category-filter={category} aria-pressed="false">{category}</a>)}
+        <button type="button" class="filter-chip is-active" data-category-filter="all" aria-pressed="true">All</button>
+        {Object.keys(CATEGORY_META).map((category) => <button type="button" class="filter-chip" data-category-filter={category} aria-pressed="false">{category}</button>)}
       </div>
       <label class="search-field"><span>Search signals</span><input type="search" placeholder="Models, agents, automation…" data-search-input autocomplete="off" /></label>
       <label class="tag-select"><span>Tag</span><select data-tag-filter><option value="all">All tags</option>{tags.map((tag) => <option value={tag.toLowerCase()}>{tag}</option>)}</select></label>
@@ -44,7 +44,7 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
 <script>
   const panel = document.querySelector<HTMLElement>('[data-short-filters]');
   const cards = [...document.querySelectorAll<HTMLElement>('[data-short-card]')];
-  const categoryLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-category-filter]')];
+  const categoryLinks = [...document.querySelectorAll<HTMLButtonElement>('[data-category-filter]')];
   const searchInput = document.querySelector<HTMLInputElement>('[data-search-input]');
   const tagSelect = document.querySelector<HTMLSelectElement>('[data-tag-filter]');
   const count = document.querySelector<HTMLElement>('[data-visible-count]');
@@ -53,8 +53,10 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
   if (panel && cards.length) {
     const params = new URLSearchParams(window.location.search);
     let category = params.get('category') ?? 'all';
+    if (!categoryLinks.some(link => link.dataset.categoryFilter === category)) category = 'all';
     let query = params.get('q')?.toLowerCase() ?? '';
     let tag = params.get('tag')?.toLowerCase() ?? 'all';
+    if (!Array.from(tagSelect?.options ?? []).some(option => option.value === tag)) tag='all';
     const apply = () => {
       let visible = 0;
       cards.forEach((card) => {

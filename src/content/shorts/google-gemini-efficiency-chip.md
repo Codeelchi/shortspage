@@ -12,6 +12,7 @@ tags: ["Google", "Gemini", "AI Chips", "Inference"]
 sources:
   - name: "TechCrunch"
     url: "https://techcrunch.com/2026/07/20/google-is-working-on-a-new-ai-chip-designed-to-make-gemini-more-efficient/"
+thumbnail: "thumbs/vi3fCFXV33Y.jpg"
 ---
 
 Model progress is not only a software story. As inference demand grows, custom chips can determine how efficiently AI systems operate and how quickly they can scale.
