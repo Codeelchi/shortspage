@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { SITE } from '../config/site';
 import { withBase } from '../utils/site-paths';
 import { formatDate, getThumbnail, type ShortEntry } from '../utils/shorts';
@@ -11,8 +12,8 @@ const { entry } = Astro.props as { entry?: ShortEntry };
     <h1 id="hero-title">AI moves fast.<br/><strong>Keep up.</strong></h1>
     <p class="lead">The technology that matters, in short format. AI releases, practical tools and the ideas shaping what comes next.</p>
     <div class="actions">
-      <a class="button primary" href="#latest">Explore latest Shorts <span aria-hidden="true">↓</span></a>
-      <a class="button ghost" href={SITE.youtubeSubscribe} target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" stroke="currentColor" stroke-width="1.7"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg> Subscribe on YouTube</a>
+      <a class="button primary" href="#latest"><Icon name="play" size={19}/> Explore latest Shorts <Icon name="down" size={15}/></a>
+      <a class="button ghost" href={SITE.youtubeSubscribe} target="_blank" rel="noopener noreferrer"><Icon name="youtube" size={21}/> Subscribe on YouTube</a>
     </div>
     <p class="hero-proof"><span aria-hidden="true">●</span> Short-form coverage <span class="hero-divider" aria-hidden="true"></span> Sources and context in the library</p>
   </div>
@@ -22,7 +23,7 @@ const { entry } = Astro.props as { entry?: ShortEntry };
       <div class="console-top"><span><i></i> THE SIGNAL / 01</span><span>AI &amp; TECH TRENDS</span></div>
       {entry ? <a class="signal-feature" href={shortUrl(entry.data.slug)}>
         <div class="signal-frame"><img src={getThumbnail(entry)} alt="" width="360" height="640" fetchpriority="high" /><span class="console-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 12 7-12 7z"/></svg></span><span class="console-duration">{entry.data.duration || 'SHORT'}</span></div>
-        <div class="signal-feature-copy"><span class="console-kicker">LATEST IN THE LIBRARY</span><strong>{entry.data.title}</strong><p>{entry.data.hook}</p><time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt)}</time><span class="console-link">Read &amp; watch <span aria-hidden="true">↗</span></span></div>
+        <div class="signal-feature-copy"><span class="console-kicker">LATEST IN THE LIBRARY</span><strong>{entry.data.title}</strong><p>{entry.data.hook}</p><time datetime={entry.data.publishedAt.toISOString()}>{formatDate(entry.data.publishedAt)}</time><span class="console-link">Read &amp; watch <Icon name="arrow" size={16}/></span></div>
       </a> : <img src={withBase('brand-hero-v2.svg')} alt="AI&TECH TRENDS channel artwork" width="719" height="405" fetchpriority="high" />}
       <div class="console-bottom"><div><b>AI NEWS</b><span>01</span></div><div><b>TOOLS</b><span>02</span></div><div><b>TECH TRENDS</b><span>03</span></div></div>
     </div>

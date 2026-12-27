@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { CATEGORY_META } from '../config/site';
 import { withBase } from '../utils/paths';
 
@@ -42,7 +43,7 @@ const pillars = [
   <div class="pillar-grid">
     {pillars.map((pillar) => (
       <article class={`pillar-card pillar-card--${pillar.visual}`}>
-        <div class="pillar-card__top"><span>{pillar.number}</span><small>{pillar.label}</small></div>
+        <div class="pillar-card__top"><span>{pillar.number}</span><small><Icon name={pillar.visual === "news" ? "news" : pillar.visual === "tools" ? "tools" : "trends"} size={19}/>{pillar.label}</small></div>
         <div class="pillar-visual pillar-visual--${pillar.visual}" aria-hidden="true">
           <b class="pillar-visual__notation">{pillar.notation}</b>
 
@@ -84,7 +85,7 @@ const pillars = [
         </div>
         <h3>{pillar.title}</h3>
         <p>{pillar.text}</p>
-        <a href={`${withBase('topics/')}#${pillar.slug}`}>Explore topic ↗</a>
+        <a href={`${withBase('topics/')}#${pillar.slug}`}>Explore topic <Icon name="arrow" size={16}/></a>
       </article>
     ))}
   </div>

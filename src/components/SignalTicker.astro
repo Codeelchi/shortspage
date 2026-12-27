@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { withBase } from '../utils/paths';
 ---
-<nav class="topic-rail" aria-label="Explore topics"><div class="container topic-rail-inner"><span class="rail-label">EXPLORE THE SIGNAL</span><a href={`${withBase('shorts/')}?category=AI%20News`}>AI News <span aria-hidden="true">↗</span></a><a href={`${withBase('shorts/')}?category=AI%20Tools`}>AI Tools <span aria-hidden="true">↗</span></a><a href={`${withBase('shorts/')}?category=Tech%20Trends`}>Tech Trends <span aria-hidden="true">↗</span></a><a href={withBase('links/')}>All channels <span aria-hidden="true">↗</span></a></div></nav>
+<nav class="topic-rail" aria-label="Explore topics"><div class="container topic-rail-inner"><span class="rail-label">EXPLORE THE SIGNAL</span><a href={`${withBase('shorts/')}?category=AI%20News`}><Icon name="news" size={17}/> AI News <Icon name="arrow" size={14}/></a><a href={`${withBase('shorts/')}?category=AI%20Tools`}><Icon name="tools" size={17}/> AI Tools <Icon name="arrow" size={14}/></a><a href={`${withBase('shorts/')}?category=Tech%20Trends`}><Icon name="trends" size={17}/> Tech Trends <Icon name="arrow" size={14}/></a><a href={withBase('links/')}><Icon name="link" size={17}/> All channels <Icon name="external" size={14}/></a></div></nav>

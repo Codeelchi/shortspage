@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShortCard from '../../components/ShortCard.astro';
@@ -31,8 +32,8 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
         <button type="button" class="filter-chip is-active" data-category-filter="all" aria-pressed="true">All</button>
         {Object.keys(CATEGORY_META).map((category) => <button type="button" class="filter-chip" data-category-filter={category} aria-pressed="false">{category}</button>)}
       </div>
-      <label class="search-field"><span>Search signals</span><input type="search" placeholder="Models, agents, automation…" data-search-input autocomplete="off" /></label>
-      <label class="tag-select"><span>Tag</span><select data-tag-filter><option value="all">All tags</option>{tags.map((tag) => <option value={tag.toLowerCase()}>{tag}</option>)}</select></label>
+      <label class="search-field"><span><Icon name="search" size={16}/> Search signals</span><input type="search" placeholder="Models, agents, automation…" data-search-input autocomplete="off" /></label>
+      <label class="tag-select"><span><Icon name="filter" size={16}/> Tag</span><select data-tag-filter><option value="all">All tags</option>{tags.map((tag) => <option value={tag.toLowerCase()}>{tag}</option>)}</select></label>
       <p class="filter-count" aria-live="polite"><b data-visible-count>{entries.length}</b> signals visible</p>
     </div>
 

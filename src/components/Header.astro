@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { SITE } from '../config/site';
 import { withBase } from '../utils/site-paths';
 interface Props { currentPath: string; }
@@ -15,8 +16,8 @@ const isActive = (match: string) => currentPath.includes(match);
 <header class:list={['site-header', { 'site-header--compact': compact }] }>
   <div class="nav-wrap container">
     <a class="brand" href={withBase('')}><img src={withBase('logo.svg')} alt="" width="48" height="48" /><span><b>AI&TECH</b> <em>TRENDS</em></span></a>
-    <nav class="desktop-nav" aria-label="Main navigation">{links.map((link) => <a href={link.href} aria-current={isActive(link.match) ? 'page' : undefined}>{link.label}</a>)}<a href={`${withBase('shorts/')}#filters`}>Search</a></nav>
-    {compact ? <a class="nav-cta link-hub-back" href={withBase('')}>Back to hub</a> : <a class="nav-cta" href={SITE.youtubeChannel} target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a>}
-    {!compact && <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><nav aria-label="Mobile navigation">{links.map((link) => <a href={link.href} aria-current={isActive(link.match) ? 'page' : undefined}>{link.label}</a>)}<a href={`${withBase('shorts/')}#filters`}>Search Shorts</a></nav></details>}
+    <nav class="desktop-nav" aria-label="Main navigation">{links.map((link) => <a href={link.href} aria-current={isActive(link.match) ? 'page' : undefined}>{link.label}</a>)}<a href={`${withBase('shorts/')}#filters`}><Icon name="search" size={18}/><span>Search</span></a></nav>
+    {compact ? <a class="nav-cta link-hub-back" href={withBase('')}>Back to hub</a> : <a class="nav-cta" href={SITE.youtubeChannel} target="_blank" rel="noopener noreferrer"><Icon name="youtube" size={18}/> YouTube <Icon name="external" size={14}/></a>}
+    {!compact && <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><nav aria-label="Mobile navigation">{links.map((link) => <a href={link.href} aria-current={isActive(link.match) ? 'page' : undefined}>{link.label}</a>)}<a href={`${withBase('shorts/')}#filters`}><Icon name="search" size={17}/>Search Shorts</a></nav></details>}
   </div>
 </header>

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import type { ShortEntry } from '../utils/shorts';
 import { formatDate, getThumbnail } from '../utils/shorts';
 import { shortUrl } from '../utils/paths';
@@ -38,8 +39,8 @@ const thumbnail = getThumbnail(entry);
       <div class="featured-meta"><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>{data.duration && <span>{data.duration}</span>}</div>
       <div class="tag-list tag-list--large">{data.tags.map((tag) => <span>#{tag.replaceAll(' ', '')}</span>)}</div>
       <div class="actions">
-        <a class="button primary" href={data.youtubeUrl} target="_blank" rel="noopener noreferrer">▶ {data.demo ? 'Open channel' : 'Watch on YouTube'}</a>
-        <a class="button ghost" href={shortUrl(data.slug)}>Read the signal</a>
+        <a class="button primary" href={data.youtubeUrl} target="_blank" rel="noopener noreferrer"><Icon name="youtube" size={20}/> {data.demo ? 'Open channel' : 'Watch on YouTube'}</a>
+        <a class="button ghost" href={shortUrl(data.slug)}><Icon name="book" size={18}/> Read the signal <Icon name="arrow" size={16}/></a>
       </div>
     </div>
   </article>
