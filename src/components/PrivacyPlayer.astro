@@ -2,7 +2,7 @@
 interface Props { youtubeId: string; title: string; thumbnail: string; }
 const { youtubeId, title, thumbnail } = Astro.props;
 ---
-<div class="privacy-player" data-youtube-player data-video-id={youtubeId} data-video-title={title}><img src={thumbnail} alt={`${title} video preview`} width="360" height="640" loading="lazy" decoding="async" /><button type="button" class="privacy-player__button" aria-label={`Play ${title}`}><span aria-hidden="true">▶</span><b>Play here</b></button><p>Loads the YouTube player from youtube-nocookie.com only after you activate it.</p></div>
+<div class="privacy-player" data-youtube-player data-video-id={youtubeId} data-video-title={title}><img src={thumbnail} alt={`${title} video preview`} width="360" height="640" loading="lazy" decoding="async" /><button type="button" class="privacy-player__button" aria-label={`Play here: ${title}`}><span aria-hidden="true">▶</span><b>Play here</b></button><p>Loads the YouTube player from youtube-nocookie.com only after you activate it.</p></div>
 <script>
   document.querySelectorAll<HTMLElement>('[data-youtube-player]').forEach((player) => {
     const button = player.querySelector<HTMLButtonElement>('button');
@@ -17,6 +17,7 @@ const { youtubeId, title, thumbnail } = Astro.props;
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
       player.replaceChildren(iframe);
+      iframe.focus({ preventScroll: true });
     }, { once: true });
   });
 </script>

@@ -33,10 +33,10 @@ const structuredData = [
 ];
 ---
 <BaseLayout title="AI&TECH TRENDS — AI News, Tools & Tech Shorts" description={SITE.description} canonicalPath="" structuredData={structuredData}>
-  <Hero />
+  <Hero entry={entries[0]} />
   <SignalTicker />
-  <HomeSignalOverview entries={entries} />
   <LatestSignals entries={latest} />
+  <HomeSignalOverview entries={entries} />
   {featured && <FeaturedShort entry={featured} />}
   <SubscribeCTA />
 </BaseLayout>

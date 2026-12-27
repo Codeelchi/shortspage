@@ -9,6 +9,7 @@ category: "AI News"
 publishedAt: 2026-08-13
 featured: false
 tags: ["AI Safety", "Frontier Models", "Cybersecurity"]
+thumbnail: "thumbs/b0tlJg14pec.jpg"
 ---
 
 Model safety should be evaluated under the kinds of prompts and task combinations users will actually try. A refusal rate is a useful signal, but it is not the complete safety picture.

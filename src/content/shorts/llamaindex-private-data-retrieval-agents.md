@@ -9,6 +9,7 @@ category: "AI Tools"
 publishedAt: 2026-08-13
 featured: false
 tags: ["LlamaIndex", "RAG", "AI Agents", "Private Data"]
+thumbnail: "thumbs/7Nf-AJ3RFOg.jpg"
 ---
 
 The value of an internal agent depends on whether it can retrieve the right context from the right information source. Grounded retrieval is what turns a generic assistant into a practical work tool.

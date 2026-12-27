@@ -9,6 +9,7 @@ category: "Tech Trends"
 publishedAt: 2026-08-13
 featured: false
 tags: ["AI Agents", "Benchmarks", "AI Evaluation", "Tech Trends"]
+thumbnail: "thumbs/GcmaNuR2SV4.jpg"
 ---
 
 Agent benchmarks influence which systems look capable, but the benchmark itself has to represent meaningful tasks, useful constraints and repeatable evaluation. Better scores only matter when the measurement is trustworthy.

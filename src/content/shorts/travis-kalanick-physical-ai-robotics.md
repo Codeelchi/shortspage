@@ -13,6 +13,7 @@ duration: "0:51"
 sources:
   - name: "TechCrunch"
     url: "https://techcrunch.com/2026/07/22/travis-kalanicks-robotics-company-raises-1-7b-led-by-a16z/"
+thumbnail: "thumbs/JWucBoTCxiI.jpg"
 ---
 
 Physical AI depends on more than models. Robotics, capital, deployment and industrial operations all shape whether software intelligence turns into useful real-world capability.
