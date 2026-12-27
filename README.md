@@ -77,3 +77,5 @@ Entries with `demo: true` are clearly labeled as demo signals, are excluded from
 The homepage highlights the newest entry in the local library, not a live feed. Add only already-published channel videos, with a verified public YouTube ID, publication date, and primary sources where available. Cache the channel's own thumbnail under `public/thumbs/` so browsing the library does not request image assets from YouTube. The existing click-to-load player remains opt-in.
 
 Preview and verify at 320, 390, 768 and 1280 pixels; check keyboard navigation, filtering, local links, and reduced motion before merging. Existing privacy and imprint placeholders require operator-provided legal information and review; no legal texts were revised by the editorial refresh.
+
+The icon system uses local SVGs in `src/components/Icon.astro`; use the shared component rather than adding remote icon assets. Decorative circuit artwork only animates when reduced motion is not requested. Video cards use local poster images, and the library supports an accessible reset for its local filters.

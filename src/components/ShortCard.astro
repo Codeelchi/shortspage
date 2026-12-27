@@ -2,12 +2,34 @@
 import type { ShortEntry } from '../utils/shorts';
 import { formatDate, getThumbnail } from '../utils/shorts';
 import { shortUrl } from '../utils/paths';
+import Icon, { type IconName } from './Icon.astro';
 interface Props { entry: ShortEntry; signal?: string; compact?: boolean; }
 const { entry, signal = '001', compact = false } = Astro.props;
 const { data } = entry;
 const thumbnail = getThumbnail(entry);
+const categoryIcons: Record<string, IconName> = {'AI News':'news','AI Tools':'tools','Tech Trends':'trends'};
 ---
-<article class:list={['short-card', { 'short-card--compact': compact }]} data-short-card data-category={data.category} data-tags={data.tags.join('|').toLowerCase()} data-search={`${data.title} ${data.hook} ${data.tags.join(' ')}`.toLowerCase()}>
-<a class="short-card__media" href={shortUrl(data.slug)} aria-label={`Open ${data.title}`}><img src={thumbnail} alt={`${data.title} thumbnail`} width="360" height="640" loading="lazy" decoding="async" /><span class="play-indicator" aria-hidden="true">▶</span><span class="signal-id">SIGNAL {signal}</span>{data.demo && <span class="demo-badge">DEMO SIGNAL</span>}{data.status && !data.demo && <span class="status-badge">{data.status}</span>}</a>
-<div class="short-card__body"><div class="short-card__meta"><span>{data.category.toUpperCase()}</span><time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time>{data.duration && <span>{data.duration}</span>}</div><h3><a href={shortUrl(data.slug)}>{data.title}</a></h3><p>{data.hook}</p><div class="tag-list" aria-label="Tags">{data.tags.slice(0,3).map((tag) => <span>#{tag.replaceAll(' ','')}</span>)}</div><div class="short-card__actions"><a href={shortUrl(data.slug)}>Context</a><a href={data.youtubeUrl} target="_blank" rel="noopener noreferrer">{data.demo ? 'Channel' : 'Watch'} ↗</a></div></div>
+<article class:list={['short-card', { 'short-card--compact': compact }]} data-short-card data-category={data.category} data-tags={data.tags.join('|').toLowerCase()} data-search={`${data.title} ${data.hook} ${data.description} ${data.tags.join(' ')}`.toLowerCase()}>
+  <div class="card-preview"><a class="short-card__media" href={shortUrl(data.slug)} aria-label={`Open ${data.title}`}>
+    <img class="card-backdrop" src={thumbnail} alt="" aria-hidden="true" width="360" height="640" loading="lazy" decoding="async" /><img class="card-cover" src={thumbnail} alt="" width="360" height="640" loading="lazy" decoding="async" />
+    <span class="preview-shade" aria-hidden="true"></span>
+    <span class="play-indicator" aria-hidden="true"><Icon name="play" size={23}/></span>
+  </a>
+    <span class="signal-id" aria-hidden="true">SIGNAL {signal}</span>
+    {data.duration && <span class="card-duration" aria-hidden="true"><Icon name="clock" size={13}/>{data.duration}</span>}
+    {data.demo && <span class="demo-badge" aria-hidden="true">DEMO SIGNAL</span>}{data.status && !data.demo && <span class="status-badge" aria-hidden="true">{data.status}</span>}
+  </div>
+  <div class="short-card__body">
+    <div class="card-meta-row">
+      <span class="category-pill"><Icon name={categoryIcons[data.category] ?? 'grid'} size={15}/>{data.category}</span>
+      <time datetime={data.publishedAt.toISOString()}><Icon name="calendar" size={13}/>{formatDate(data.publishedAt)}</time>{data.duration && <span class="sr-card-meta">Duration {data.duration}</span>}{data.demo && <span class="sr-card-meta">Demo signal</span>}
+    </div>
+    <h3><a href={shortUrl(data.slug)}>{data.title}</a></h3>
+    <p>{data.hook}</p>
+    <div class="tag-list" aria-label="Tags">{data.tags.slice(0,3).map((tag) => <span>#{tag.replaceAll(' ','')}</span>)}</div>
+    <div class="short-card__actions">
+      <a class="card-context-link" href={shortUrl(data.slug)}><Icon name="book" size={16}/>Context</a>
+      <a class="card-watch-link" href={data.youtubeUrl} target="_blank" rel="noopener noreferrer"><Icon name="youtube" size={18}/>{data.demo ? 'Channel' : 'Watch'}<Icon name="external" size={13}/></a>
+    </div>
+  </div>
 </article>

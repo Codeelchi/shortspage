@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Manifesto from '../components/Manifesto.astro';
 import ContentPillars from '../components/ContentPillars.astro';
@@ -22,13 +23,13 @@ import SubscribeCTA from '../components/SubscribeCTA.astro';
       <div class="about-hero__orbit about-hero__orbit--inner"></div>
       <div class="about-hero__sequence">
         <span class="about-hero__micro">EDITORIAL SYSTEM / 01</span>
-        <strong>SCAN</strong>
+        <div class="about-step"><span class="about-step__icon"><Icon name="news" size={24}/></span><div><strong>Scan</strong><small>Identify the change</small></div></div>
         <i></i>
-        <strong>FILTER</strong>
+        <div class="about-step"><span class="about-step__icon"><Icon name="filter" size={24}/></span><div><strong>Filter</strong><small>Find the useful context</small></div></div>
         <i></i>
-        <strong>ACT</strong>
+        <div class="about-step"><span class="about-step__icon"><Icon name="target" size={24}/></span><div><strong>Act</strong><small>Decide what to explore</small></div></div>
       </div>
-      <span class="about-hero__status">LIVE SIGNAL</span>
+      <span class="about-hero__status">EDITORIAL SIGNAL</span>
       <span class="about-hero__coordinate">AI / TECH / NOW</span>
     </div>
   </section>

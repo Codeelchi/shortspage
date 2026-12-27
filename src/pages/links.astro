@@ -1,15 +1,16 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CATEGORY_META, SITE } from '../config/site';
 import { withBase, absoluteUrl } from '../utils/site-paths';
 
 const hubLinks = [
-  { key: 'youtube-shorts', label: '▶ Watch the latest Shorts', href: SITE.youtubeShorts, external: true, primary: true },
-  { key: 'youtube-subscribe', label: 'Subscribe on YouTube', href: SITE.youtubeSubscribe, external: true, primary: false },
-  { key: 'signal-library', label: 'Browse the Signal Library', href: withBase('shorts/'), external: false, primary: false },
-  { key: 'instagram', label: 'Follow on Instagram', href: SITE.instagram, external: true, primary: false },
-  { key: 'tiktok', label: 'Follow on TikTok', href: SITE.tiktok, external: true, primary: false },
-  { key: 'facebook', label: 'Follow on Facebook', href: SITE.facebook, external: true, primary: false },
+  { key: 'youtube-shorts', label: 'Watch the latest Shorts', icon: 'youtube', detail: 'The latest videos on our channel', href: SITE.youtubeShorts, external: true, primary: true },
+  { key: 'youtube-subscribe', label: 'Subscribe on YouTube', icon: 'bell', detail: 'Never miss the next Short', href: SITE.youtubeSubscribe, external: true, primary: false },
+  { key: 'signal-library', label: 'Browse the Signal Library', icon: 'grid', detail: 'Explore topics and source context', href: withBase('shorts/'), external: false, primary: false },
+  { key: 'instagram', label: 'Follow on Instagram', icon: 'instagram', detail: 'Quick updates and visual stories', href: SITE.instagram, external: true, primary: false },
+  { key: 'tiktok', label: 'Follow on TikTok', icon: 'tiktok', detail: 'Discover our short-form videos', href: SITE.tiktok, external: true, primary: false },
+  { key: 'facebook', label: 'Follow on Facebook', icon: 'facebook', detail: 'Updates and crossposts', href: SITE.facebook, external: true, primary: false },
 ] as const;
 
 const topics = Object.values(CATEGORY_META).map((meta) => ({ label: meta.title, href: `${withBase('topics/')}#${meta.slug}` }));
@@ -51,8 +52,7 @@ const structuredData = {
           rel={link.external ? 'noopener noreferrer' : undefined}
           data-link-key={link.key}
         >
-          <span>{link.label}</span>
-          <svg class="hub-link__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7" /></svg>
+          <span class="hub-link__brand"><Icon name={link.icon} size={24}/></span><span class="hub-link__copy"><strong>{link.label}</strong><small>{link.detail}</small></span><Icon name={link.external ? "external" : "arrow"} size={19} class="hub-link__icon"/>
         </a>
       ))}
     </nav>
