@@ -11,7 +11,7 @@ const categoryIcons: Record<string, IconName> = {'AI News':'news','AI Tools':'to
 ---
 <article class:list={['short-card', { 'short-card--compact': compact }]} data-short-card data-category={data.category} data-tags={data.tags.join('|').toLowerCase()} data-search={`${data.title} ${data.hook} ${data.description} ${data.tags.join(' ')}`.toLowerCase()}>
   <div class="card-preview"><a class="short-card__media" href={shortUrl(data.slug)} aria-label={`Open ${data.title}`}>
-    <img src={thumbnail} alt="" width="360" height="640" loading="lazy" decoding="async" />
+    <img class="card-backdrop" src={thumbnail} alt="" aria-hidden="true" width="360" height="640" loading="lazy" decoding="async" /><img class="card-cover" src={thumbnail} alt="" width="360" height="640" loading="lazy" decoding="async" />
     <span class="preview-shade" aria-hidden="true"></span>
     <span class="play-indicator" aria-hidden="true"><Icon name="play" size={23}/></span>
   </a>

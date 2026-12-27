@@ -21,3 +21,7 @@ const isActive = (match: string) => currentPath.includes(match);
     {!compact && <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><nav aria-label="Mobile navigation">{links.map((link) => <a href={link.href} aria-current={isActive(link.match) ? 'page' : undefined}>{link.label}</a>)}<a href={`${withBase('shorts/')}#filters`}><Icon name="search" size={17}/>Search Shorts</a></nav></details>}
   </div>
 </header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.mobile-nav').forEach(menu => menu.addEventListener('keydown', event => { if(event.key==='Escape' && menu.open){menu.open=false; menu.querySelector('summary')?.focus();} }));
+</script>

@@ -34,7 +34,7 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
       </div>
       <label class="search-field"><span><Icon name="search" size={16}/> Search signals</span><input type="search" placeholder="Models, agents, automation…" data-search-input autocomplete="off" /></label>
       <label class="tag-select"><span><Icon name="filter" size={16}/> Tag</span><select data-tag-filter><option value="all">All tags</option>{tags.map((tag) => <option value={tag.toLowerCase()}>{tag}</option>)}</select></label>
-      <p class="filter-count" aria-live="polite"><b data-visible-count>{entries.length}</b> signals visible</p>
+      <div class="filter-summary"><p class="filter-count" aria-live="polite"><b data-visible-count>{entries.length}</b> of {entries.length} signals</p><button class="filter-reset" type="button" data-filter-reset disabled><Icon name="filter" size={15}/> Reset</button></div>
     </div>
 
     <div class="short-grid short-grid--library" data-shorts-grid>{entries.map((entry, index) => <ShortCard entry={entry} signal={signalNumber(index)} />)}</div>
@@ -50,6 +50,7 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
   const tagSelect = document.querySelector<HTMLSelectElement>('[data-tag-filter]');
   const count = document.querySelector<HTMLElement>('[data-visible-count]');
   const empty = document.querySelector<HTMLElement>('[data-empty-state]');
+  const reset = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
 
   if (panel && cards.length) {
     const params = new URLSearchParams(window.location.search);
@@ -70,6 +71,7 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
       });
       if (count) count.textContent = String(visible);
       if (empty) empty.hidden = visible !== 0;
+      if (reset) reset.disabled = category === 'all' && tag === 'all' && !query;
       categoryLinks.forEach((link) => {
         const active = link.dataset.categoryFilter === category;
         link.classList.toggle('is-active', active);
@@ -95,6 +97,7 @@ const tags = [...new Set(entries.flatMap((entry) => entry.data.tags))].sort((a, 
       tagSelect.value = tag;
       tagSelect.addEventListener('change', () => { tag = tagSelect.value; apply(); });
     }
+    reset?.addEventListener('click', () => { category='all'; query=''; tag='all'; if(searchInput) searchInput.value=''; if(tagSelect) tagSelect.value='all'; apply(); searchInput?.focus({preventScroll:true}); });
     apply();
   }
 </script>
